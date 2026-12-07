@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}My tickets{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Customer workspace</p>
+    <h1 class="page-title">My tickets</h1>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('customer.new_ticket') }}">
+      {{ icon('plus', 15) }}
+      <span>Submit ticket</span>
+    </a>
+  </div>
+</header>
+
+<section class="metric-band" aria-label="Ticket summary">
+  <div class="metric-cell">
+    <span class="metric-label">Total filed</span>
+    <span class="metric-value">{{ counts.total }}</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Open</span>
+    <span class="metric-value">{{ counts.open_count }}</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">In progress</span>
+    <span class="metric-value">{{ counts.in_progress_count }}</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Resolved / Closed</span>
+    <span class="metric-value">{{ counts.done_count }}</span>
+  </div>
+</section>
+
+<nav class="tab-bar" aria-label="Filter by status">
+  {% for key, label in [('all', 'All'), ('open', 'Open'), ('in_progress', 'In progress'), ('resolved', 'Resolved'), ('closed', 'Closed')] %}
+    <a class="tab-item {{ 'is-active' if status_filter == key }}"
+       href="{{ url_for('customer.my_tickets', status=key) }}"
+       {% if status_filter == key %}aria-current="page"{% endif %}>
+      {{ label }}
+    </a>
+  {% endfor %}
+</nav>
+
+{% if tickets %}
+  <div class="table-wrap sheet">
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th scope="col" class="col-id">ID</th>
+          <th scope="col">Subject &amp; category</th>
+          <th scope="col">Priority</th>
+          <th scope="col">Status</th>
+          <th scope="col">Assigned agent</th>
+          <th scope="col">SLA status</th>
+          <th scope="col" class="col-right">Opened</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+          <tr class="row-priority-{{ t.severity_rank }}">
+            <td class="col-id">
+              <a class="id-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">
+                #{{ '%03d'|format(t.ticket_id) }}
+              </a>
+            </td>
+            <td>
+              <a class="subject-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">
+                {{ t.subject }}
+              </a>
+              <div class="cell-sub">{{ t.category_name }}</div>
+            </td>
+            <td>
+              <span class="pri-pill pri-{{ t.severity_rank }}">{{ t.priority_name }}</span>
+            </td>
+            <td>
+              <span class="status-pill status-{{ t.status }}">{{ t.status.replace('_', ' ') }}</span>
+            </td>
+            <td>
+              {% if t.agent_name %}
+                <span class="cell-primary">{{ t.agent_name }}</span>
+              {% else %}
+                <span class="cell-muted">Unassigned</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="sla-tag sla-{{ t.sla.code }}">{{ t.sla.label }}</span>
+              <div class="cell-mono">{{ t.sla.detail }}</div>
+            </td>
+            <td class="col-right">
+              <span class="cell-mono">{{ t.sla.age }}</span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-sheet">
+    <h2 class="section-title">No tickets match this filter</h2>
+    <p class="muted-copy">
+      {% if status_filter == 'all' %}
+        You have not filed any support requests yet.
+      {% else %}
+        You currently have no tickets with status “{{ status_filter.replace('_', ' ') }}”.
+      {% endif %}
+    </p>
+    <div class="action-row">
+      {% if status_filter != 'all' %}
+        <a class="btn btn-secondary" href="{{ url_for('customer.my_tickets') }}">Show all tickets</a>
+      {% endif %}
+      <a class="btn btn-primary" href="{{ url_for('customer.new_ticket') }}">Submit a ticket</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}ER diagrams{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Database architecture · 7 tables × 5 attributes</p>
+    <h1 class="page-title">Logical &amp; physical diagrams</h1>
+    <p class="page-lead">Switch between the conceptual Logical ER Model and the PostgreSQL Physical Schema Diagram. Export crisp SVG, PNG, or PDF copies for submission.</p>
+  </div>
+</header>
+
+<div class="diagram-controls">
+  <div class="tab-bar" role="tablist" aria-label="Database model type">
+    <button type="button"
+            role="tab"
+            id="tab-logical"
+            aria-controls="panel-diagram"
+            aria-selected="{{ 'true' if active_model == 'logical' else 'false' }}"
+            class="tab-item {{ 'is-active' if active_model == 'logical' }}"
+            data-diagram-switch="logical">
+      Logical ER model
+    </button>
+    <button type="button"
+            role="tab"
+            id="tab-physical"
+            aria-controls="panel-diagram"
+            aria-selected="{{ 'true' if active_model == 'physical' else 'false' }}"
+            class="tab-item {{ 'is-active' if active_model == 'physical' }}"
+            data-diagram-switch="physical">
+      Physical schema (PostgreSQL)
+    </button>
+  </div>
+
+  <div class="zoom-controls" aria-label="Diagram zoom controls">
+    <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out">{{ icon('zoom_out', 16) }}</button>
+    <span class="zoom-readout" id="zoom-readout">100%</span>
+    <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in">{{ icon('zoom_in', 16) }}</button>
+    <button type="button" class="icon-btn" id="zoom-reset" aria-label="Reset zoom">{{ icon('reset', 15) }}</button>
+  </div>
+</div>
+
+<section class="sheet diagram-sheet" id="panel-diagram" role="tabpanel" aria-labelledby="tab-{{ active_model }}">
+  <div class="diagram-bar">
+    <p class="diagram-caption" id="diagram-caption">
+      {% if active_model == 'logical' %}
+        <strong>Logical Model:</strong> Entities, 5 logical attributes each, PK/FK/UQ identifiers, and Crow's Foot cardinality &amp; optionality — no database-specific data types.
+      {% else %}
+        <strong>Physical Model:</strong> PostgreSQL 17 tables, exact column types, CHECK constraints, secondary B-tree indexes, and ON DELETE referential actions.
+      {% endif %}
+    </p>
+
+    <div class="export-group" id="export-links-logical" {% if active_model != 'logical' %}hidden{% endif %}>
+      <span class="export-label">Export:</span>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='logical_er_diagram.svg', download=1) }}">{{ icon('download', 13) }} SVG</a>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='logical_er_diagram.png', download=1) }}">{{ icon('download', 13) }} PNG</a>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='logical_er_diagram.pdf', download=1) }}">{{ icon('download', 13) }} PDF</a>
+    </div>
+
+    <div class="export-group" id="export-links-physical" {% if active_model != 'physical' %}hidden{% endif %}>
+      <span class="export-label">Export:</span>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='physical_schema_diagram.svg', download=1) }}">{{ icon('download', 13) }} SVG</a>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='physical_schema_diagram.png', download=1) }}">{{ icon('download', 13) }} PNG</a>
+      <a class="btn btn-ghost" href="{{ url_for('reference.diagram_file', filename='physical_schema_diagram.pdf', download=1) }}">{{ icon('download', 13) }} PDF</a>
+    </div>
+  </div>
+
+  <div class="diagram-viewport" id="diagram-viewport" tabindex="0" aria-label="Scrollable diagram canvas">
+    <div class="diagram-stage" id="diagram-stage">
+      <img id="img-logical"
+           src="{{ url_for('reference.diagram_file', filename='logical_er_diagram.svg') }}"
+           alt="Logical entity-relationship diagram showing USERS, AGENTS, PRIORITIES, CATEGORIES, TICKETS, TICKET_DETAILS, and RESOLUTIONS with Crow's Foot cardinality and participation."
+           {% if active_model != 'logical' %}hidden{% endif %}>
+      <img id="img-physical"
+           src="{{ url_for('reference.diagram_file', filename='physical_schema_diagram.svg') }}"
+           alt="Physical PostgreSQL schema diagram showing all 7 tables, column data types, CHECK constraints, secondary indexes, and ON DELETE actions."
+           {% if active_model != 'physical' %}hidden{% endif %}>
+    </div>
+  </div>
+</section>
+
+<section class="sheet section-sheet" aria-labelledby="summary-heading">
+  <div class="sheet-bar">
+    <h2 id="summary-heading" class="eyebrow">Schema summary (35 attributes total)</h2>
+    <span class="cell-mono">sql/schema.sql</span>
+  </div>
+  <div class="table-wrap">
+    <table class="ledger-table compact-table">
+      <thead>
+        <tr>
+          <th scope="col">Table</th>
+          <th scope="col">Primary key</th>
+          <th scope="col">Foreign keys &amp; ON DELETE</th>
+          <th scope="col">Role in system</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, pk, fks, purpose in schema_summary %}
+          <tr>
+            <td class="cell-mono"><strong>{{ name }}</strong></td>
+            <td class="cell-mono">{{ pk }}</td>
+            <td class="cell-mono">{{ fks }}</td>
+            <td class="cell-sub">{{ purpose }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

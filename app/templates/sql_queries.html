@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}SQL queries{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Predefined verification workbench</p>
+    <h1 class="page-title">SQL queries</h1>
+    <p class="page-lead">Six fixed, parameterized queries executed directly against PostgreSQL. Every write query runs inside a transaction that rolls back automatically.</p>
+  </div>
+  <div class="page-actions">
+    <span class="lock-pill">
+      {{ icon('lock', 13) }}
+      <span>No free-text SQL</span>
+    </span>
+    <form method="post" action="{{ url_for('reference.sql_queries') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="query_key" value="{{ selected.key }}">
+      <input type="hidden" name="run_all" value="1">
+      <button type="submit" class="btn btn-secondary">
+        {{ icon('play', 13) }}
+        <span>Run all 6 queries</span>
+      </button>
+    </form>
+  </div>
+</header>
+
+<nav class="tab-bar sql-tabs" aria-label="SQL query types">
+  {% for item in catalog %}
+    <a class="tab-item {{ 'is-active' if selected.key == item.key }}"
+       href="{{ url_for('reference.sql_queries', type=item.key) }}"
+       {% if selected.key == item.key %}aria-current="page"{% endif %}>
+      <span class="mono-inline">{{ item.label }}</span>
+      {% if item.is_write %}
+        <span class="tab-dot" title="Runs inside rolled-back transaction" aria-hidden="true"></span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</nav>
+
+<section class="sheet sql-sheet" aria-labelledby="sql-title">
+  <div class="sql-head">
+    <div>
+      <p class="eyebrow">{{ selected.category }}</p>
+      <h2 id="sql-title" class="section-title">{{ selected.title }}</h2>
+      <p class="muted-copy">{{ selected.description }}</p>
+    </div>
+    {% if selected.is_write %}
+      <span class="rollback-badge">
+        {{ icon('rollback', 14) }}
+        <span>BEGIN ... ROLLBACK</span>
+      </span>
+    {% endif %}
+  </div>
+
+  <pre class="sql-code"><code>{{ result.sql if result else selected.sql }}</code></pre>
+
+  <form method="{{ 'post' if selected.is_write else 'get' }}" action="{{ url_for('reference.sql_queries') }}" class="sql-controls">
+    {% if selected.is_write %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="query_key" value="{{ selected.key }}">
+    {% else %}
+      <input type="hidden" name="type" value="{{ selected.key }}">
+    {% endif %}
+
+    {% if selected.key == 'select' %}
+      <div class="inline-field">
+        <label for="min_severity">Minimum severity (%s)</label>
+        <select id="min_severity" name="min_severity">
+          <option value="1" {{ 'selected' if form_params.min_severity == '1' }}>1 — Low and above</option>
+          <option value="2" {{ 'selected' if form_params.min_severity == '2' }}>2 — Medium and above</option>
+          <option value="3" {{ 'selected' if form_params.min_severity == '3' }}>3 — High and Urgent</option>
+          <option value="4" {{ 'selected' if form_params.min_severity == '4' }}>4 — Urgent only</option>
+        </select>
+      </div>
+    {% elif selected.key == 'join' %}
+      <div class="inline-field">
+        <label for="join_mode">Join view</label>
+        <select id="join_mode" name="join_mode">
+          <option value="all_tickets" {{ 'selected' if form_params.join_mode == 'all_tickets' }}>All 7 tables (ticket dossier)</option>
+          <option value="customer_summary" {{ 'selected' if form_params.join_mode == 'customer_summary' }}>LEFT JOIN customers (shows 0-ticket row)</option>
+        </select>
+      </div>
+    {% elif selected.key == 'update' %}
+      <div class="inline-field">
+        <label for="param_ticket_id">Target ticket (%s)</label>
+        <select id="param_ticket_id" name="ticket_id">
+          {% for tk in options.tickets %}
+            <option value="{{ tk.ticket_id }}" {{ 'selected' if form_params.ticket_id == (tk.ticket_id|string) }}>
+              #{{ '%03d'|format(tk.ticket_id) }} ({{ tk.status }}) — {{ tk.subject[:42] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="inline-field">
+        <label for="param_agent_id">Assign agent (%s)</label>
+        <select id="param_agent_id" name="agent_id">
+          {% for ag in options.agents %}
+            <option value="{{ ag.agent_id }}" {{ 'selected' if form_params.agent_id == (ag.agent_id|string) }}>
+              {{ ag.full_name }} ({{ ag.department }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% elif selected.key == 'delete' %}
+      <div class="inline-field">
+        <label for="delete_ticket_id">Ticket to delete (%s)</label>
+        <select id="delete_ticket_id" name="delete_ticket_id">
+          {% for tk in options.tickets %}
+            <option value="{{ tk.ticket_id }}" {{ 'selected' if form_params.delete_ticket_id == (tk.ticket_id|string) }}>
+              #{{ '%03d'|format(tk.ticket_id) }}{% if tk.has_resolution %} · has resolution{% endif %} — {{ tk.subject[:40] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">
+      {{ icon('play', 13) }}
+      <span>{{ 'Execute in rolled-back transaction' if selected.is_write else 'Run query' }}</span>
+    </button>
+  </form>
+
+  {% if result %}
+    <div class="result-banner {{ 'is-rollback' if result.rolled_back else 'is-read' }}">
+      <div class="result-banner-left">
+        {% if result.rolled_back %}
+          {{ icon('rollback', 15) }}
+          <strong>ROLLED BACK</strong>
+        {% else %}
+          {{ icon('check', 15) }}
+          <strong>EXECUTED</strong>
+        {% endif %}
+        <span>{{ result.verification }}</span>
+      </div>
+      <div class="result-banner-meta cell-mono">
+        {{ result.row_count }} row{{ '' if result.row_count == 1 else 's' }} · {{ result.elapsed_ms }} ms
+      </div>
+    </div>
+
+    <div class="param-strip">
+      <span class="param-label">Bound parameters:</span>
+      {% for bp in result.bound_params %}
+        <code class="param-chip">{{ bp }}</code>
+      {% endfor %}
+    </div>
+
+    {% if result.columns %}
+      <div class="table-wrap result-table-wrap">
+        <table class="ledger-table compact-table mono-table">
+          <thead>
+            <tr>
+              {% for col in result.columns %}
+                <th scope="col">{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in result.rows %}
+              <tr>
+                {% for cell in row %}
+                  <td class="{{ 'cell-null' if cell == 'NULL' }}">{{ cell }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted-copy result-empty">Query returned 0 rows.</p>
+    {% endif %}
+  {% else %}
+    <div class="result-placeholder">
+      <p class="muted-copy">
+        Write queries never run on page load (strict HTTP semantics). Click
+        <strong>Execute in rolled-back transaction</strong> above to run this {{ selected.label }} statement inside PostgreSQL and confirm the rollback.
+      </p>
+    </div>
+  {% endif %}
+</section>
+
+{% if batch_results %}
+  <section class="sheet section-sheet" aria-labelledby="batch-heading">
+    <div class="sheet-bar">
+      <h2 id="batch-heading" class="eyebrow">All 6 query verification summary</h2>
+      <span class="cell-mono">6 / 6 succeeded</span>
+    </div>
+    <div class="table-wrap">
+      <table class="ledger-table compact-table">
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Mode</th>
+            <th scope="col" class="col-right">Rows</th>
+            <th scope="col" class="col-right">Time</th>
+            <th scope="col">Verification check</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for br in batch_results %}
+            <tr>
+              <td class="cell-mono">
+                <a class="id-link" href="{{ url_for('reference.sql_queries', type=br.key) }}">{{ br.key|upper }}</a>
+              </td>
+              <td>
+                {% if br.rolled_back %}
+                  <span class="sla-tag sla-met">Rolled back</span>
+                {% else %}
+                  <span class="sla-tag sla-on_track">Read-only</span>
+                {% endif %}
+              </td>
+              <td class="col-right cell-mono">{{ br.row_count }}</td>
+              <td class="col-right cell-mono">{{ br.elapsed_ms }} ms</td>
+              <td class="cell-sub">{{ br.verification }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endif %}
+
+<section class="sheet section-sheet" aria-labelledby="live-counts-heading">
+  <div class="sheet-bar">
+    <h2 id="live-counts-heading" class="eyebrow">Current live table row counts</h2>
+    <span class="cell-mono">Unchanged by rolled-back demos</span>
+  </div>
+  <div class="count-strip">
+    {% for row in live_counts %}
+      <div class="count-item">
+        <span class="cell-mono">{{ row.table_name }}</span>
+        <strong class="count-num">{{ row.row_count }}</strong>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

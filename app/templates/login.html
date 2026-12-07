@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-panel" aria-labelledby="login-heading">
+    <p class="eyebrow">Account access</p>
+    <h1 id="login-heading" class="page-title">Sign in to LedgerDesk</h1>
+    <p class="page-lead">Enter your credentials to open your support tickets, agent queue, or SLA overview.</p>
+
+    <form method="post" action="{{ url_for('auth.login') }}" class="stack-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next_url }}">
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required value="{{ email }}" placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+    </form>
+
+    <p class="auth-switch">
+      New customer? <a href="{{ url_for('auth.register') }}">Create a customer account</a>.
+    </p>
+  </section>
+
+  <aside class="auth-aside" aria-label="Workspace roles and reference">
+    <div class="aside-block">
+      <p class="eyebrow">Role-based access</p>
+      <h2 class="section-title">Three workspace views</h2>
+      <dl class="role-directory">
+        <div>
+          <dt><span class="role-tag role-customer">customer</span></dt>
+          <dd>Submit support tickets with category-driven SLA defaults and follow resolution progress on your own requests.</dd>
+        </div>
+        <div>
+          <dt><span class="role-tag role-agent">agent</span></dt>
+          <dd>Triage the active queue, claim or assign tickets, update workflow statuses, and record closure summaries.</dd>
+        </div>
+        <div>
+          <dt><span class="role-tag role-admin">admin</span></dt>
+          <dd>Monitor system-wide ticket volume, SLA compliance ratios, escalation watchlists, and agent capacity.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="aside-block">
+      <p class="eyebrow">Database documentation</p>
+      <ul class="plain-links">
+        <li>
+          <a href="{{ url_for('reference.diagrams') }}">
+            {{ icon('diagram', 15) }}
+            <span>Inspect Logical &amp; Physical ER diagrams</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('reference.sql_queries') }}">
+            {{ icon('database', 15) }}
+            <span>Run the 6 predefined SQL query types</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

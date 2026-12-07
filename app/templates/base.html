@@ -1,0 +1,171 @@
+{% from '_icons.html' import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}LedgerDesk{% endblock %} — LedgerDesk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%232B6B53'/%3E%3Cline x1='6' y1='8' x2='18' y2='8' stroke='%23F3F2EE' stroke-width='2'/%3E%3Cline x1='6' y1='12.5' x2='15' y2='12.5' stroke='%23F3F2EE' stroke-width='2'/%3E%3Cline x1='6' y1='17' x2='12' y2='17' stroke='%23F3F2EE' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="shell">
+    <aside class="rail" id="nav-rail" aria-label="Primary navigation">
+      <div class="rail-head">
+        <a class="brand" href="{{ url_for('auth.index') }}">
+          <span class="brand-mark">{{ icon('mark', 18) }}</span>
+          <span class="brand-text">
+            <span class="brand-name">LedgerDesk</span>
+            <span class="brand-sub">Support Operations</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn rail-close" id="rail-close" aria-label="Close navigation">
+          {{ icon('close', 18) }}
+        </button>
+      </div>
+
+      <nav class="rail-nav">
+        {% if current_user %}
+          <div class="nav-group">
+            <p class="nav-label">Workspace</p>
+            {% if current_user.role == 'customer' %}
+              <a class="nav-link {{ 'is-active' if request.endpoint == 'customer.my_tickets' }}"
+                 href="{{ url_for('customer.my_tickets') }}"
+                 {% if request.endpoint == 'customer.my_tickets' %}aria-current="page"{% endif %}>
+                {{ icon('ticket', 16) }}
+                <span>My tickets</span>
+              </a>
+              <a class="nav-link {{ 'is-active' if request.endpoint == 'customer.new_ticket' }}"
+                 href="{{ url_for('customer.new_ticket') }}"
+                 {% if request.endpoint == 'customer.new_ticket' %}aria-current="page"{% endif %}>
+                {{ icon('plus', 16) }}
+                <span>Submit ticket</span>
+              </a>
+            {% elif current_user.role == 'agent' %}
+              <a class="nav-link {{ 'is-active' if request.endpoint == 'agent.queue' }}"
+                 href="{{ url_for('agent.queue') }}"
+                 {% if request.endpoint == 'agent.queue' %}aria-current="page"{% endif %}>
+                {{ icon('inbox', 16) }}
+                <span>Ticket queue</span>
+              </a>
+            {% elif current_user.role == 'admin' %}
+              <a class="nav-link {{ 'is-active' if request.endpoint == 'admin.overview' }}"
+                 href="{{ url_for('admin.overview') }}"
+                 {% if request.endpoint == 'admin.overview' %}aria-current="page"{% endif %}>
+                {{ icon('overview', 16) }}
+                <span>Overview &amp; SLA</span>
+              </a>
+              <a class="nav-link {{ 'is-active' if request.endpoint == 'agent.queue' }}"
+                 href="{{ url_for('agent.queue') }}"
+                 {% if request.endpoint == 'agent.queue' %}aria-current="page"{% endif %}>
+                {{ icon('inbox', 16) }}
+                <span>Ticket queue</span>
+              </a>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="nav-group">
+            <p class="nav-label">Access</p>
+            <a class="nav-link {{ 'is-active' if request.endpoint == 'auth.login' }}"
+               href="{{ url_for('auth.login') }}"
+               {% if request.endpoint == 'auth.login' %}aria-current="page"{% endif %}>
+              {{ icon('login', 16) }}
+              <span>Sign in</span>
+            </a>
+            <a class="nav-link {{ 'is-active' if request.endpoint == 'auth.register' }}"
+               href="{{ url_for('auth.register') }}"
+               {% if request.endpoint == 'auth.register' %}aria-current="page"{% endif %}>
+              {{ icon('plus', 16) }}
+              <span>Create account</span>
+            </a>
+          </div>
+        {% endif %}
+
+        <div class="nav-group">
+          <p class="nav-label">Database</p>
+          <a class="nav-link {{ 'is-active' if request.endpoint == 'reference.diagrams' }}"
+             href="{{ url_for('reference.diagrams') }}"
+             {% if request.endpoint == 'reference.diagrams' %}aria-current="page"{% endif %}>
+            {{ icon('diagram', 16) }}
+            <span>ER diagrams</span>
+          </a>
+          <a class="nav-link {{ 'is-active' if request.endpoint == 'reference.sql_queries' }}"
+             href="{{ url_for('reference.sql_queries') }}"
+             {% if request.endpoint == 'reference.sql_queries' %}aria-current="page"{% endif %}>
+            {{ icon('database', 16) }}
+            <span>SQL queries</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="rail-foot">
+        {% if current_user %}
+          <div class="user-card">
+            <p class="user-name">{{ current_user.full_name }}</p>
+            <p class="user-meta">
+              <span class="role-tag role-{{ current_user.role }}">{{ current_user.role }}</span>
+              {% if current_user.department %}
+                <span class="user-dept">{{ current_user.department }}</span>
+              {% endif %}
+            </p>
+          </div>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-rail-logout">
+              {{ icon('logout', 15) }}
+              <span>Sign out</span>
+            </button>
+          </form>
+        {% else %}
+          <p class="rail-note">
+            7-table PostgreSQL schema.<br>
+            Logical &amp; physical diagrams and predefined SQL queries are open for inspection.
+          </p>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="mobile-bar">
+        <button type="button" class="icon-btn" id="rail-open" aria-label="Open navigation" aria-controls="nav-rail" aria-expanded="false">
+          {{ icon('menu', 19) }}
+        </button>
+        <a class="mobile-brand" href="{{ url_for('auth.index') }}">LedgerDesk</a>
+        {% if current_user %}
+          <span class="role-tag role-{{ current_user.role }}">{{ current_user.role }}</span>
+        {% else %}
+          <a class="mobile-signin" href="{{ url_for('auth.login') }}">Sign in</a>
+        {% endif %}
+      </header>
+
+      <main id="main-content" class="content {% block content_class %}{% endblock %}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack" role="status" aria-live="polite">
+              {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">
+                  <span class="flash-dot" aria-hidden="true"></span>
+                  <span class="flash-text">{{ message }}</span>
+                  <button type="button" class="flash-dismiss" aria-label="Dismiss notice">&times;</button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

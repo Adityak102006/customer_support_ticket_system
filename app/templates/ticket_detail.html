@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Ticket #{{ '%03d'|format(ticket.ticket_id) }}{% endblock %}
+
+{% block content %}
+<div class="back-row">
+  {% if current_user.role == 'customer' %}
+    <a class="back-link" href="{{ url_for('customer.my_tickets') }}">
+      {{ icon('arrow_left', 14) }}
+      <span>Back to my tickets</span>
+    </a>
+  {% else %}
+    <a class="back-link" href="{{ url_for('agent.queue') }}">
+      {{ icon('arrow_left', 14) }}
+      <span>Back to ticket queue</span>
+    </a>
+  {% endif %}
+</div>
+
+<header class="detail-head">
+  <div class="detail-meta-strip">
+    <span class="ticket-key">#{{ '%03d'|format(ticket.ticket_id) }}</span>
+    <span class="status-pill status-{{ ticket.status }}">{{ ticket.status.replace('_', ' ') }}</span>
+    <span class="pri-pill pri-{{ ticket.severity_rank }}">{{ ticket.priority_name }}</span>
+    <span class="sla-tag sla-{{ ticket.sla.code }}">{{ ticket.sla.label }}</span>
+  </div>
+  <h1 class="page-title detail-title">{{ ticket.subject }}</h1>
+  <p class="detail-byline">
+    Opened by <strong>{{ ticket.customer_name }}</strong>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="mono-inline">{{ ticket.created_at.strftime('%d %b %Y, %H:%M UTC') }}</span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>{{ ticket.sla.age }}</span>
+  </p>
+</header>
+
+<div class="split-layout detail-split">
+  <div class="detail-main">
+    <section class="sheet narrative-sheet" aria-labelledby="desc-heading">
+      <div class="sheet-bar">
+        <h2 id="desc-heading" class="eyebrow">Issue description</h2>
+        <span class="cell-mono">ticket_details</span>
+      </div>
+      <div class="prose">{{ ticket.description }}</div>
+    </section>
+
+    <section class="sheet narrative-sheet {{ 'resolution-recorded' if ticket.resolution_id else 'resolution-pending' }}" aria-labelledby="res-heading">
+      <div class="sheet-bar">
+        <h2 id="res-heading" class="eyebrow">Resolution record</h2>
+        <span class="cell-mono">resolutions (1:0..1)</span>
+      </div>
+      {% if ticket.resolution_id %}
+        <div class="prose">{{ ticket.resolution_summary }}</div>
+        <p class="resolution-foot">
+          {{ icon('check', 14) }}
+          <span>
+            Recorded by <strong>{{ ticket.resolved_by_name }}</strong> ({{ ticket.resolved_by_department }})
+            on <span class="mono-inline">{{ ticket.resolved_at.strftime('%d %b %Y, %H:%M UTC') }}</span>
+          </span>
+        </p>
+      {% else %}
+        <p class="muted-copy">No resolution has been logged for this ticket yet.</p>
+      {% endif %}
+    </section>
+
+    {% if current_user.role in ['agent', 'admin'] %}
+      <section class="sheet form-sheet" aria-labelledby="resolve-form-heading">
+        <div class="sheet-bar">
+          <h2 id="resolve-form-heading" class="eyebrow">
+            {{ 'Update resolution summary' if ticket.resolution_id else 'Add resolution & resolve ticket' }}
+          </h2>
+        </div>
+        <form method="post" action="{{ url_for('tickets.resolve', ticket_id=ticket.ticket_id) }}" class="stack-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          {% if current_user.role == 'admin' %}
+            <div class="field">
+              <label for="resolve_agent_id">Resolving agent (audit attribution)</label>
+              <select id="resolve_agent_id" name="agent_id" required>
+                <option value="">Select agent</option>
+                {% for ag in agents %}
+                  <option value="{{ ag.agent_id }}" {{ 'selected' if ticket.agent_id == ag.agent_id }}>
+                    {{ ag.full_name }} — {{ ag.department }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+
+          <div class="field">
+            <label for="resolution_summary">Resolution summary</label>
+            <textarea id="resolution_summary" name="summary" rows="4" required minlength="10"
+                      placeholder="Summarize root cause, action taken, and confirmation details shared with the customer.">{{ ticket.resolution_summary or '' }}</textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary">
+              {{ icon('check', 15) }}
+              <span>{{ 'Update resolution' if ticket.resolution_id else 'Save resolution & mark resolved' }}</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+
+  <aside class="meta-column" aria-label="Ticket metadata and controls">
+    <section class="sheet side-sheet">
+      <p class="eyebrow">SLA tracker</p>
+      <div class="sla-head">
+        <span class="sla-tag sla-{{ ticket.sla.code }}">{{ ticket.sla.label }}</span>
+        <span class="cell-mono">{{ ticket.sla.detail }}</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="{{ ticket.sla.progress_pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="SLA time elapsed">
+        <div class="progress-fill progress-{{ ticket.sla.code }}" style="width: {{ ticket.sla.progress_pct }}%"></div>
+      </div>
+      <dl class="meta-list compact-meta">
+        <div>
+          <dt>Response target</dt>
+          <dd class="mono-inline">{{ ticket.sla_response_hours }}h</dd>
+        </div>
+        <div>
+          <dt>Resolve target</dt>
+          <dd class="mono-inline">{{ ticket.sla_resolve_hours }}h</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="sheet side-sheet">
+      <p class="eyebrow">Ledger details</p>
+      <dl class="meta-list">
+        <div>
+          <dt>Customer</dt>
+          <dd>
+            <div>{{ ticket.customer_name }}</div>
+            <div class="cell-mono">{{ ticket.customer_email }}</div>
+          </dd>
+        </div>
+        <div>
+          <dt>Assigned agent</dt>
+          <dd>
+            {% if ticket.agent_name %}
+              <div>{{ ticket.agent_name }}</div>
+              <div class="cell-sub">{{ ticket.agent_department }}</div>
+            {% else %}
+              <span class="cell-muted">Unassigned</span>
+            {% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>
+            {{ ticket.category_name }}
+            {% if not ticket.category_is_active %}
+              <span class="tiny-tag">retired</span>
+            {% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt>Priority</dt>
+          <dd>
+            {{ ticket.priority_name }}
+            {% if ticket.priority_name != ticket.default_priority_name %}
+              <span class="cell-sub">(default: {{ ticket.default_priority_name }})</span>
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    {% if current_user.role in ['agent', 'admin'] %}
+      <section class="sheet side-sheet">
+        <p class="eyebrow">Queue controls</p>
+
+        <form method="post" action="{{ url_for('tickets.assign', ticket_id=ticket.ticket_id) }}" class="control-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="return_to" value="detail">
+          <label for="agent_id">Assign agent</label>
+          <div class="inline-control">
+            <select id="agent_id" name="agent_id">
+              <option value="">Unassigned</option>
+              {% for ag in agents %}
+                <option value="{{ ag.agent_id }}" {{ 'selected' if ticket.agent_id == ag.agent_id }}>
+                  {{ ag.full_name }} ({{ ag.active_count }}/{{ ag.max_active_tickets }}){% if not ag.is_available %} · Away{% endif %}
+                </option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Save</button>
+          </div>
+        </form>
+
+        <form method="post" action="{{ url_for('tickets.update_status', ticket_id=ticket.ticket_id) }}" class="control-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="status">Workflow status</label>
+          <div class="inline-control">
+            <select id="status" name="status">
+              {% for st in valid_statuses %}
+                <option value="{{ st }}" {{ 'selected' if ticket.status == st }}>
+                  {{ st.replace('_', ' ')|capitalize }}
+                </option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Update</button>
+          </div>
+        </form>
+      </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

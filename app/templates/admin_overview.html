@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Overview & SLA{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Operations administration</p>
+    <h1 class="page-title">Overview &amp; SLA status</h1>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="{{ url_for('agent.queue') }}">
+      {{ icon('inbox', 15) }}
+      <span>Open queue</span>
+    </a>
+  </div>
+</header>
+
+<section class="metric-band metric-band-5" aria-label="Operational indicators">
+  <div class="metric-cell">
+    <span class="metric-label">Total tickets</span>
+    <span class="metric-value">{{ total_tickets }}</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Active (open / progress)</span>
+    <span class="metric-value">{{ status_counts.open + status_counts.in_progress }}</span>
+    <span class="metric-note">{{ unassigned_active }} unassigned</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Resolved SLA rate</span>
+    <span class="metric-value">{{ sla_compliance_pct }}%</span>
+    <span class="metric-note">{{ resolved_on_time }} of {{ resolved_count }} on time</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">At risk</span>
+    <span class="metric-value {{ 'value-warn' if sla_counts.at_risk > 0 }}">{{ sla_counts.at_risk }}</span>
+    <span class="metric-note">&ge; 75% target elapsed</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Breached</span>
+    <span class="metric-value {{ 'value-alert' if sla_counts.breached > 0 }}">{{ sla_counts.breached }}</span>
+    <span class="metric-note">Active &amp; resolved late</span>
+  </div>
+</section>
+
+<section class="sheet section-sheet" aria-labelledby="sla-dist-heading">
+  <div class="sheet-bar">
+    <h2 id="sla-dist-heading" class="eyebrow">SLA distribution across all tickets</h2>
+    <span class="cell-mono">{{ total_tickets }} total</span>
+  </div>
+
+  <div class="stacked-bar" role="img" aria-label="Proportional SLA breakdown">
+    {% for bar in sla_bars %}
+      {% if bar.count > 0 %}
+        <div class="stacked-seg seg-{{ bar.code }}" style="width: {{ bar.pct }}%" title="{{ bar.label }}: {{ bar.count }} ({{ bar.pct }}%)"></div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="stacked-legend">
+    {% for bar in sla_bars %}
+      <div class="legend-item">
+        <span class="legend-swatch seg-{{ bar.code }}" aria-hidden="true"></span>
+        <span class="legend-label">{{ bar.label }}</span>
+        <span class="legend-count">{{ bar.count }} ({{ bar.pct|round|int }}%)</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if watchlist %}
+  <section class="sheet section-sheet" aria-labelledby="watch-heading">
+    <div class="sheet-bar">
+      <h2 id="watch-heading" class="eyebrow">Active SLA escalation watchlist</h2>
+      <span class="cell-mono">{{ watchlist|length }} needing attention</span>
+    </div>
+    <div class="table-wrap">
+      <table class="ledger-table compact-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-id">ID</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Assignee</th>
+            <th scope="col">SLA state</th>
+            <th scope="col" class="col-right">Inspect</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in watchlist %}
+            <tr class="row-priority-{{ t.severity_rank }}">
+              <td class="col-id"><span class="cell-mono">#{{ '%03d'|format(t.ticket_id) }}</span></td>
+              <td>
+                <a class="subject-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">{{ t.subject }}</a>
+                <div class="cell-sub">{{ t.category_name }} · {{ t.customer_name }}</div>
+              </td>
+              <td><span class="pri-pill pri-{{ t.severity_rank }}">{{ t.priority_name }}</span></td>
+              <td>{{ t.agent_name or 'Unassigned' }}</td>
+              <td>
+                <span class="sla-tag sla-{{ t.sla.code }}">{{ t.sla.label }}</span>
+                <span class="cell-mono inline-gap">{{ t.sla.detail }}</span>
+              </td>
+              <td class="col-right">
+                <a class="btn-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">Open</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endif %}
+
+<section class="sheet section-sheet" aria-labelledby="agents-heading">
+  <div class="sheet-bar">
+    <h2 id="agents-heading" class="eyebrow">Agent workload &amp; capacity</h2>
+    <span class="cell-mono">{{ agents|length }} agents</span>
+  </div>
+  <div class="table-wrap">
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th scope="col">Agent</th>
+          <th scope="col">Department</th>
+          <th scope="col">Status</th>
+          <th scope="col">Active load</th>
+          <th scope="col" class="col-right">Resolved</th>
+          <th scope="col" class="col-right">Avg resolution</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ag in agents %}
+          <tr>
+            <td>
+              <div class="cell-primary">{{ ag.full_name }}</div>
+              <div class="cell-mono">{{ ag.email }}</div>
+            </td>
+            <td>{{ ag.department }}</td>
+            <td>
+              <span class="avail-pill {{ 'is-on' if ag.is_available else 'is-off' }}">
+                <span class="avail-dot {{ 'is-on' if ag.is_available else 'is-off' }}" aria-hidden="true"></span>
+                {{ 'Available' if ag.is_available else 'Away' }}
+              </span>
+            </td>
+            <td class="col-bar">
+              <div class="load-wrap">
+                <div class="progress-track load-track">
+                  <div class="progress-fill {{ 'progress-at_risk' if ag.load_pct >= 75 else 'progress-on_track' }}" style="width: {{ ag.load_pct }}%"></div>
+                </div>
+                <span class="cell-mono">{{ ag.active_tickets }}/{{ ag.max_active_tickets }}</span>
+              </div>
+            </td>
+            <td class="col-right cell-mono">{{ ag.resolved_tickets }}</td>
+            <td class="col-right cell-mono">{{ ag.avg_resolve_label }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="two-col-grid">
+  <section class="sheet section-sheet" aria-labelledby="pri-heading">
+    <div class="sheet-bar">
+      <h2 id="pri-heading" class="eyebrow">Volume by priority</h2>
+      <span class="cell-mono">priorities</span>
+    </div>
+    <table class="ledger-table compact-table">
+      <thead>
+        <tr>
+          <th scope="col">Tier</th>
+          <th scope="col" class="col-right">SLA target</th>
+          <th scope="col" class="col-right">Active</th>
+          <th scope="col" class="col-right">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in by_priority %}
+          <tr>
+            <td><span class="pri-pill pri-{{ p.severity_rank }}">{{ p.name }}</span></td>
+            <td class="col-right cell-mono">{{ p.sla_response_hours }}h / {{ p.sla_resolve_hours }}h</td>
+            <td class="col-right cell-mono">{{ p.active }}</td>
+            <td class="col-right cell-mono">{{ p.total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sheet section-sheet" aria-labelledby="cat-heading">
+    <div class="sheet-bar">
+      <h2 id="cat-heading" class="eyebrow">Volume by category</h2>
+      <span class="cell-mono">categories</span>
+    </div>
+    <table class="ledger-table compact-table">
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Default SLA</th>
+          <th scope="col" class="col-right">Active</th>
+          <th scope="col" class="col-right">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in by_category %}
+          <tr>
+            <td>
+              {{ c.name }}
+              {% if not c.is_active %}<span class="tiny-tag">retired</span>{% endif %}
+            </td>
+            <td class="cell-sub">{{ c.default_priority }}</td>
+            <td class="col-right cell-mono">{{ c.active }}</td>
+            <td class="col-right cell-mono">{{ c.total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="sheet section-sheet" aria-labelledby="counts-heading">
+  <div class="sheet-bar">
+    <h2 id="counts-heading" class="eyebrow">Live PostgreSQL table row counts</h2>
+    <a class="btn-link" href="{{ url_for('reference.sql_queries') }}">Inspect SQL queries</a>
+  </div>
+  <div class="count-strip">
+    {% for row in table_counts %}
+      <div class="count-item">
+        <span class="cell-mono">{{ row.table_name }}</span>
+        <strong class="count-num">{{ row.row_count }}</strong>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

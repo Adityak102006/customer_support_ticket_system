@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Create account{% endblock %}
+
+{% block content %}
+<div class="auth-layout auth-single">
+  <section class="auth-panel" aria-labelledby="register-heading">
+    <p class="eyebrow">Customer onboarding</p>
+    <h1 id="register-heading" class="page-title">Create a customer account</h1>
+    <p class="page-lead">Register to submit support requests and track response and resolution SLAs.</p>
+
+    <form method="post" action="{{ url_for('auth.register') }}" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="100" value="{{ full_name }}" placeholder="e.g. Ananya Rao">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" value="{{ email }}" placeholder="you@company.com">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimum 8 characters">
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="8" placeholder="Re-enter password">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Create account</button>
+    </form>
+
+    <p class="auth-switch">
+      Already registered? <a href="{{ url_for('auth.login') }}">Sign in instead</a>.
+    </p>
+  </section>
+</div>
+{% endblock %}

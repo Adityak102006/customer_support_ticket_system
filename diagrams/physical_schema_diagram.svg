@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1210" width="1960" height="1210">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1A1917" flood-opacity="0.06"/>
+    </filter>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="#DFD9CE"/>
+    </pattern>
+  </defs>
+
+  <rect width="1960" height="1210" fill="#F7F5F0"/>
+  <rect x="0" y="96" width="1960" height="1114" fill="url(#dotGrid)"/>
+
+  <rect x="0" y="0" width="1960" height="96" fill="#FFFFFF"/>
+  <line x1="0" y1="96" x2="1960" y2="96" stroke="#DDD7CC" stroke-width="1.5"/>
+  <rect x="0" y="0" width="8" height="96" fill="#1F4E3D"/>
+
+  <text x="48" y="42" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#1F4E3D">LEDGERDESK  ·  CUSTOMER SUPPORT TICKET SYSTEM</text>
+  <text x="48" y="72" font-family="'Newsreader', 'Bitstream Charter', 'Georgia', serif" font-size="27" font-weight="600" fill="#1A1917">Physical PostgreSQL Schema Diagram</text>
+  <text x="48" y="88" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="11.5" fill="#5C5852">Target engine: PostgreSQL 17 (Neon) — exact table names, column types, constraints, secondary B-tree indexes, and FK referential actions.</text>
+
+  <text x="1912" y="44" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#1A1917">MODEL: PHYSICAL (POSTGRESQL 17)</text>
+  <text x="1912" y="62" text-anchor="end" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="11" fill="#5C5852">sql/schema.sql  ·  Normalized 3NF / BCNF</text>
+  <text x="1912" y="79" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10" fill="#8A847A">7 Tables  ·  35 Columns  ·  9 FKs  ·  7 Indexes</text>
+
+<polyline points="284.0,368.0 284.0,558.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="292.5" y1="375.5" x2="275.5" y2="375.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="292.5" y1="382.5" x2="275.5" y2="382.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="275.5" y1="550.5" x2="292.5" y2="550.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="284.0" cy="539.5" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="222.8" y="446.0" width="122.3" height="34.0" rx="4" fill="#FDF0EC" stroke="#E6BEB4" stroke-width="1.1"/><text x="284.0" y="459.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">agents.user_id</text><text x="284.0" y="473.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#9F2B2B">ON DELETE CASCADE</text>
+<polyline points="512.0,214.0 690.0,214.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="519.5" y1="205.5" x2="519.5" y2="222.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="526.5" y1="205.5" x2="526.5" y2="222.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="674.5" y1="214.0" x2="690.0" y2="204.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="214.0" x2="690.0" y2="223.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="214.0" x2="690.0" y2="214.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="667.5" cy="214.0" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="536.9" y="197.0" width="128.2" height="34.0" rx="4" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="1.1"/><text x="601.0" y="210.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">customer_id</text><text x="601.0" y="224.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#1F4E3D">ON DELETE RESTRICT</text>
+<polyline points="512.0,612.0 601.0,612.0 601.0,300.0 690.0,300.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="519.5" y1="603.5" x2="519.5" y2="620.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="530.5" cy="612.0" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<line x1="674.5" y1="300.0" x2="690.0" y2="290.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="300.0" x2="690.0" y2="309.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="300.0" x2="690.0" y2="300.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="667.5" cy="300.0" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="536.9" y="447.0" width="128.2" height="34.0" rx="4" fill="#FDF6E7" stroke="#E5CCA0" stroke-width="1.1"/><text x="601.0" y="460.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">agent_id</text><text x="601.0" y="474.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#9A5B0B">ON DELETE SET NULL</text>
+<polyline points="512.0,700.0 690.0,700.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="519.5" y1="691.5" x2="519.5" y2="708.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="526.5" y1="691.5" x2="526.5" y2="708.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="674.5" y1="700.0" x2="690.0" y2="690.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="700.0" x2="690.0" y2="709.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="674.5" y1="700.0" x2="690.0" y2="700.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="667.5" cy="700.0" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="536.9" y="683.0" width="128.2" height="34.0" rx="4" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="1.1"/><text x="601.0" y="696.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">agent_id</text><text x="601.0" y="710.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#1F4E3D">ON DELETE RESTRICT</text>
+<polyline points="918.0,368.0 918.0,558.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="926.5" y1="375.5" x2="909.5" y2="375.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="926.5" y1="382.5" x2="909.5" y2="382.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="909.5" y1="550.5" x2="926.5" y2="550.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="918.0" cy="539.5" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="838.8" y="446.0" width="158.5" height="34.0" rx="4" fill="#FDF0EC" stroke="#E6BEB4" stroke-width="1.1"/><text x="918.0" y="459.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">resolutions.ticket_id</text><text x="918.0" y="473.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#9F2B2B">ON DELETE CASCADE</text>
+<polyline points="1146.0,240.0 1324.0,240.0" fill="none" stroke="#1F4E3D" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="1153.5" y1="231.5" x2="1153.5" y2="248.5" stroke="#1F4E3D" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1160.5" y1="231.5" x2="1160.5" y2="248.5" stroke="#1F4E3D" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1316.5" y1="248.5" x2="1316.5" y2="231.5" stroke="#1F4E3D" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1309.5" y1="248.5" x2="1309.5" y2="231.5" stroke="#1F4E3D" stroke-width="1.9" stroke-linecap="round"/>
+<rect x="1173.8" y="223.0" width="122.3" height="34.0" rx="4" fill="#FDF0EC" stroke="#E6BEB4" stroke-width="1.1"/><text x="1235.0" y="236.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">ticket_id</text><text x="1235.0" y="250.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#9F2B2B">ON DELETE CASCADE</text>
+<polyline points="1552.0,448.0 1552.0,348.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1543.5" y1="440.5" x2="1560.5" y2="440.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1543.5" y1="433.5" x2="1560.5" y2="433.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1552.0" y1="363.5" x2="1542.5" y2="348.0" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1552.0" y1="363.5" x2="1561.5" y2="348.0" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1552.0" y1="363.5" x2="1552.0" y2="348.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="1552.0" cy="370.5" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="1487.9" y="381.0" width="128.2" height="34.0" rx="4" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="1.1"/><text x="1552.0" y="394.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">category_id</text><text x="1552.0" y="408.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#1F4E3D">ON DELETE RESTRICT</text>
+<polyline points="1552.0,778.0 1552.0,678.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1543.5" y1="770.5" x2="1560.5" y2="770.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1543.5" y1="763.5" x2="1560.5" y2="763.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1552.0" y1="693.5" x2="1542.5" y2="678.0" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1552.0" y1="693.5" x2="1561.5" y2="678.0" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1552.0" y1="693.5" x2="1552.0" y2="678.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="1552.0" cy="700.5" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="1479.2" y="711.0" width="145.5" height="34.0" rx="4" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="1.1"/><text x="1552.0" y="724.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">default_priority_id</text><text x="1552.0" y="738.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#1F4E3D">ON DELETE RESTRICT</text>
+<polyline points="1780.0,892.0 1865.0,892.0 1865.0,232.0 1780.0,232.0" fill="none" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1787.5" y1="883.5" x2="1787.5" y2="900.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1794.5" y1="883.5" x2="1794.5" y2="900.5" stroke="#3D3A35" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="1795.5" y1="232.0" x2="1780.0" y2="241.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1795.5" y1="232.0" x2="1780.0" y2="222.5" stroke="#3D3A35" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1795.5" y1="232.0" x2="1780.0" y2="232.0" stroke="#3D3A35" stroke-width="1.8"/>
+<circle cx="1802.5" cy="232.0" r="5.2" fill="#F7F5F0" stroke="#3D3A35" stroke-width="1.9"/>
+<rect x="1800.9" y="545.0" width="128.2" height="34.0" rx="4" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="1.1"/><text x="1865.0" y="558.8" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#1A1917">priority_id</text><text x="1865.0" y="572.2" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.9" font-weight="700" fill="#1F4E3D">ON DELETE RESTRICT</text>
+<g filter="url(#cardShadow)">
+<rect x="56" y="138" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 62 138 H 506 Q 512 138 512 144 V 182 H 56 V 144 Q 56 138 62 138 Z" fill="#1F4E3D"/>
+<text x="71" y="164" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">users</text>
+<text x="498" y="158" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.users</text>
+<text x="498" y="172" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="56" y1="182" x2="512" y2="182" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="67.0" y="189.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="81.0" y="201.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="118" y="200" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">user_id</text>
+<text x="292" y="200" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="501" y="200" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="57" y="210" width="454" height="28" fill="#FAF9F5"/>
+<line x1="56" y1="210" x2="512" y2="210" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="228" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">full_name</text>
+<text x="292" y="228" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(100)</text>
+<text x="501" y="228" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<line x1="56" y1="238" x2="512" y2="238" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="67.0" y="245.5" width="28" height="16" rx="3" fill="#E6ECE9"/><text x="81.0" y="257.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#1F4E3D">UQ</text>
+<text x="118" y="256" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">email</text>
+<text x="292" y="256" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(150)</text>
+<text x="501" y="256" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, UQ, CHK</text>
+<rect x="57" y="266" width="454" height="28" fill="#FAF9F5"/>
+<line x1="56" y1="266" x2="512" y2="266" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="284" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">password_hash</text>
+<text x="292" y="284" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(255)</text>
+<text x="501" y="284" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<line x1="56" y1="294" x2="512" y2="294" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="312" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">role</text>
+<text x="292" y="312" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(20)</text>
+<text x="501" y="312" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF 'customer'</text>
+<rect x="57" y="322" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="56" y1="322" x2="512" y2="322" stroke="#DDD7CC" stroke-width="1"/>
+<text x="68" y="339" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK role IN ('customer','agent','admin') · email contains '@'</text>
+<text x="68" y="356" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: PK users_pkey (user_id) · UQ users_email_key (email)</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="56" y="558" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 62 558 H 506 Q 512 558 512 564 V 602 H 56 V 564 Q 56 558 62 558 Z" fill="#1F4E3D"/>
+<text x="71" y="584" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">agents</text>
+<text x="498" y="578" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.agents</text>
+<text x="498" y="592" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="56" y1="602" x2="512" y2="602" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="67.0" y="609.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="81.0" y="621.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="118" y="620" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">agent_id</text>
+<text x="292" y="620" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="501" y="620" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="57" y="630" width="454" height="28" fill="#FAF9F5"/>
+<line x1="56" y1="630" x2="512" y2="630" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="67.0" y="637.5" width="44" height="16" rx="3" fill="#EDE7DC"/><text x="89.0" y="649.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK,UQ</text>
+<text x="118" y="648" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">user_id</text>
+<text x="292" y="648" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="501" y="648" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, UQ</text>
+<line x1="56" y1="658" x2="512" y2="658" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="676" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">department</text>
+<text x="292" y="676" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(60)</text>
+<text x="501" y="676" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<rect x="57" y="686" width="454" height="28" fill="#FAF9F5"/>
+<line x1="56" y1="686" x2="512" y2="686" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="704" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">max_active_tickets</text>
+<text x="292" y="704" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="501" y="704" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF 10, CHK</text>
+<line x1="56" y1="714" x2="512" y2="714" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="118" y="732" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">is_available</text>
+<text x="292" y="732" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">BOOLEAN</text>
+<text x="501" y="732" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF TRUE</text>
+<rect x="57" y="742" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="56" y1="742" x2="512" y2="742" stroke="#DDD7CC" stroke-width="1"/>
+<text x="68" y="759" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK max_active_tickets BETWEEN 1 AND 100 · TRIM(department) &gt; 0</text>
+<text x="68" y="776" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: PK agents_pkey (agent_id) · UQ agents_user_id_key (user_id)</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="690" y="138" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 696 138 H 1140 Q 1146 138 1146 144 V 182 H 690 V 144 Q 690 138 696 138 Z" fill="#1F4E3D"/>
+<text x="705" y="164" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">tickets</text>
+<text x="1132" y="158" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.tickets</text>
+<text x="1132" y="172" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="690" y1="182" x2="1146" y2="182" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="189.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="715.0" y="201.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="752" y="200" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">ticket_id</text>
+<text x="926" y="200" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="1135" y="200" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="691" y="210" width="454" height="28" fill="#FAF9F5"/>
+<line x1="690" y1="210" x2="1146" y2="210" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="217.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="715.0" y="229.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="752" y="228" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">customer_id</text>
+<text x="926" y="228" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1135" y="228" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<line x1="690" y1="238" x2="1146" y2="238" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="245.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="715.0" y="257.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="752" y="256" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">agent_id</text>
+<text x="926" y="256" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1135" y="256" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NULL, DEF NULL</text>
+<rect x="691" y="266" width="454" height="28" fill="#FAF9F5"/>
+<line x1="690" y1="266" x2="1146" y2="266" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="752" y="284" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">status</text>
+<text x="926" y="284" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(20)</text>
+<text x="1135" y="284" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF 'open'</text>
+<line x1="690" y1="294" x2="1146" y2="294" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="752" y="312" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">created_at</text>
+<text x="926" y="312" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">TIMESTAMPTZ</text>
+<text x="1135" y="312" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF NOW()</text>
+<rect x="691" y="322" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="690" y1="322" x2="1146" y2="322" stroke="#DDD7CC" stroke-width="1"/>
+<text x="702" y="339" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK status IN ('open','in_progress','resolved','closed')</text>
+<text x="702" y="356" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: idx_tickets_customer_id · idx_tickets_agent_id · idx_tickets_status_created</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="690" y="558" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 696 558 H 1140 Q 1146 558 1146 564 V 602 H 690 V 564 Q 690 558 696 558 Z" fill="#1F4E3D"/>
+<text x="705" y="584" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">resolutions</text>
+<text x="1132" y="578" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.resolutions</text>
+<text x="1132" y="592" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="690" y1="602" x2="1146" y2="602" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="609.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="715.0" y="621.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="752" y="620" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">resolution_id</text>
+<text x="926" y="620" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="1135" y="620" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="691" y="630" width="454" height="28" fill="#FAF9F5"/>
+<line x1="690" y1="630" x2="1146" y2="630" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="637.5" width="44" height="16" rx="3" fill="#EDE7DC"/><text x="723.0" y="649.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK,UQ</text>
+<text x="752" y="648" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">ticket_id</text>
+<text x="926" y="648" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1135" y="648" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, UQ</text>
+<line x1="690" y1="658" x2="1146" y2="658" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="701.0" y="665.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="715.0" y="677.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="752" y="676" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">agent_id</text>
+<text x="926" y="676" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1135" y="676" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="691" y="686" width="454" height="28" fill="#FAF9F5"/>
+<line x1="690" y1="686" x2="1146" y2="686" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="752" y="704" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">summary</text>
+<text x="926" y="704" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">TEXT</text>
+<text x="1135" y="704" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<line x1="690" y1="714" x2="1146" y2="714" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="752" y="732" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">resolved_at</text>
+<text x="926" y="732" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">TIMESTAMPTZ</text>
+<text x="1135" y="732" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF NOW()</text>
+<rect x="691" y="742" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="690" y1="742" x2="1146" y2="742" stroke="#DDD7CC" stroke-width="1"/>
+<text x="702" y="759" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK LENGTH(TRIM(summary)) &gt; 0</text>
+<text x="702" y="776" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: PK resolutions_pkey · UQ (ticket_id) · idx_resolutions_agent_id</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1324" y="118" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 1330 118 H 1774 Q 1780 118 1780 124 V 162 H 1324 V 124 Q 1324 118 1330 118 Z" fill="#2A3E36"/>
+<text x="1339" y="144" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">ticket_details</text>
+<text x="1766" y="138" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.ticket_details</text>
+<text x="1766" y="152" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="1324" y1="162" x2="1780" y2="162" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="169.5" width="44" height="16" rx="3" fill="#8A3A24"/><text x="1357.0" y="181.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK,FK</text>
+<text x="1386" y="180" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">ticket_id</text>
+<text x="1560" y="180" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="180" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="1325" y="190" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="190" x2="1780" y2="190" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="197.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="1349.0" y="209.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="1386" y="208" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">category_id</text>
+<text x="1560" y="208" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="208" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<line x1="1324" y1="218" x2="1780" y2="218" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="225.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="1349.0" y="237.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="1386" y="236" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">priority_id</text>
+<text x="1560" y="236" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="236" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="1325" y="246" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="246" x2="1780" y2="246" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="264" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">subject</text>
+<text x="1560" y="264" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(150)</text>
+<text x="1769" y="264" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<line x1="1324" y1="274" x2="1780" y2="274" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="292" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">description</text>
+<text x="1560" y="292" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">TEXT</text>
+<text x="1769" y="292" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<rect x="1325" y="302" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="1324" y1="302" x2="1780" y2="302" stroke="#DDD7CC" stroke-width="1"/>
+<text x="1336" y="319" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK TRIM(subject) &gt; 0 · TRIM(description) &gt; 0</text>
+<text x="1336" y="336" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: idx_ticket_details_category_id · idx_ticket_details_priority_id</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1324" y="448" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 1330 448 H 1774 Q 1780 448 1780 454 V 492 H 1324 V 454 Q 1324 448 1330 448 Z" fill="#2D3A40"/>
+<text x="1339" y="474" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">categories</text>
+<text x="1766" y="468" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.categories</text>
+<text x="1766" y="482" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="1324" y1="492" x2="1780" y2="492" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="499.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="1349.0" y="511.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="1386" y="510" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">category_id</text>
+<text x="1560" y="510" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="1769" y="510" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="1325" y="520" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="520" x2="1780" y2="520" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="527.5" width="28" height="16" rx="3" fill="#E6ECE9"/><text x="1349.0" y="539.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#1F4E3D">UQ</text>
+<text x="1386" y="538" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">name</text>
+<text x="1560" y="538" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(60)</text>
+<text x="1769" y="538" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, UQ</text>
+<line x1="1324" y1="548" x2="1780" y2="548" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="566" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">description</text>
+<text x="1560" y="566" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(255)</text>
+<text x="1769" y="566" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK</text>
+<rect x="1325" y="576" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="576" x2="1780" y2="576" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="583.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="1349.0" y="595.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="1386" y="594" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">default_priority_id</text>
+<text x="1560" y="594" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="594" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<line x1="1324" y1="604" x2="1780" y2="604" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="622" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">is_active</text>
+<text x="1560" y="622" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">BOOLEAN</text>
+<text x="1769" y="622" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, DEF TRUE</text>
+<rect x="1325" y="632" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="1324" y1="632" x2="1780" y2="632" stroke="#DDD7CC" stroke-width="1"/>
+<text x="1336" y="649" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CHECK LENGTH(TRIM(description)) &gt; 0</text>
+<text x="1336" y="666" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: UQ categories_name_key · idx_categories_default_priority</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1324" y="778" width="456" height="230" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.4"/>
+<path d="M 1330 778 H 1774 Q 1780 778 1780 784 V 822 H 1324 V 784 Q 1324 778 1330 778 Z" fill="#2D3A40"/>
+<text x="1339" y="804" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#FFFFFF">priorities</text>
+<text x="1766" y="798" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.8" fill="#C4D4CB">public.priorities</text>
+<text x="1766" y="812" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" fill="#DCE4DF">5 columns</text>
+<line x1="1324" y1="822" x2="1780" y2="822" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="829.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="1349.0" y="841.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="1386" y="840" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="700" fill="#1A1917">priority_id</text>
+<text x="1560" y="840" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SERIAL</text>
+<text x="1769" y="840" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL</text>
+<rect x="1325" y="850" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="850" x2="1780" y2="850" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="857.5" width="28" height="16" rx="3" fill="#E6ECE9"/><text x="1349.0" y="869.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#1F4E3D">UQ</text>
+<text x="1386" y="868" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">name</text>
+<text x="1560" y="868" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">VARCHAR(30)</text>
+<text x="1769" y="868" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, UQ</text>
+<line x1="1324" y1="878" x2="1780" y2="878" stroke="#ECE8DF" stroke-width="0.9"/>
+<rect x="1335.0" y="885.5" width="28" height="16" rx="3" fill="#E6ECE9"/><text x="1349.0" y="897.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#1F4E3D">UQ</text>
+<text x="1386" y="896" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">severity_rank</text>
+<text x="1560" y="896" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">SMALLINT</text>
+<text x="1769" y="896" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NN, UQ, CHK 1..5</text>
+<rect x="1325" y="906" width="454" height="28" fill="#FAF9F5"/>
+<line x1="1324" y1="906" x2="1780" y2="906" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="924" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">sla_response_hours</text>
+<text x="1560" y="924" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="924" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK &gt; 0</text>
+<line x1="1324" y1="934" x2="1780" y2="934" stroke="#ECE8DF" stroke-width="0.9"/>
+
+<text x="1386" y="952" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.8" font-weight="500" fill="#1A1917">sla_resolve_hours</text>
+<text x="1560" y="952" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10.1" font-weight="600" fill="#1F4E3D">INTEGER</text>
+<text x="1769" y="952" text-anchor="end" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.0" fill="#5C5852">NOT NULL, CHK &gt; 0</text>
+<rect x="1325" y="962" width="454" height="45" rx="0" fill="#F4F1EA"/>
+<line x1="1324" y1="962" x2="1780" y2="962" stroke="#DDD7CC" stroke-width="1"/>
+<text x="1336" y="979" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.4" fill="#5A4322">CONSTRAINT chk_priorities_sla_order (resolve &gt;= response)</text>
+<text x="1336" y="996" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.2" fill="#2D4A3F">IDX: PK priorities_pkey · UQ (name) · UQ (severity_rank)</text>
+</g>
+<rect x="56" y="1072" width="1848" height="104" rx="6" fill="#FFFFFF" stroke="#DDD7CC" stroke-width="1.2"/>
+<text x="80" y="1096" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#1F4E3D">REFERENTIAL ACTIONS (ON DELETE)</text>
+<rect x="80" y="1102" width="72" height="15" rx="3" fill="#FDF0EC" stroke="#E6BEB4" stroke-width="0.9"/>
+<text x="116" y="1112.5" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.3" font-weight="700" fill="#9F2B2B">CASCADE</text>
+<text x="162" y="1113" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#5C5852">Deletes dependent child rows automatically (agents, ticket_details, resolutions).</text>
+<rect x="80" y="1122" width="72" height="15" rx="3" fill="#EEF3F0" stroke="#BDD0C5" stroke-width="0.9"/>
+<text x="116" y="1132.5" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.3" font-weight="700" fill="#1F4E3D">RESTRICT</text>
+<text x="162" y="1133" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#5C5852">Blocks parent delete if referenced rows exist (preserves SLA &amp; audit history).</text>
+<rect x="80" y="1142" width="72" height="15" rx="3" fill="#FDF6E7" stroke="#E5CCA0" stroke-width="0.9"/>
+<text x="116" y="1152.5" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.3" font-weight="700" fill="#9A5B0B">SET NULL</text>
+<text x="162" y="1153" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#5C5852">Clears nullable tickets.agent_id so tickets return to the unassigned queue.</text>
+<line x1="650" y1="1088" x2="650" y2="1160" stroke="#DDD7CC" stroke-width="1.2"/>
+<text x="674" y="1096" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#1F4E3D">KEY BADGES &amp; ABBREVIATIONS</text>
+<rect x="674.0" y="1108.5" width="28" height="16" rx="3" fill="#1F4E3D"/><text x="688.0" y="1120.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK</text>
+<text x="708" y="1120" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#1A1917">Primary Key</text>
+<rect x="800.0" y="1108.5" width="28" height="16" rx="3" fill="#EDE7DC"/><text x="814.0" y="1120.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#5A4322">FK</text>
+<text x="834" y="1120" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#1A1917">Foreign Key</text>
+<rect x="926.0" y="1108.5" width="44" height="16" rx="3" fill="#8A3A24"/><text x="948.0" y="1120.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">PK,FK</text>
+<text x="976" y="1120" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#1A1917">Identifying PK + FK</text>
+<rect x="1108.0" y="1108.5" width="28" height="16" rx="3" fill="#E6ECE9"/><text x="1122.0" y="1120.0" text-anchor="middle" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="8.6" font-weight="700" fill="#1F4E3D">UQ</text>
+<text x="1142" y="1120" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-size="10.2" fill="#1A1917">Unique</text>
+<text x="674" y="1146" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.5" fill="#5C5852">NN = NOT NULL   ·   DEF = DEFAULT   ·   CHK = CHECK constraint   ·   IDX = Secondary B-tree index</text>
+<line x1="1272" y1="1088" x2="1272" y2="1160" stroke="#DDD7CC" stroke-width="1.2"/>
+<text x="1296" y="1096" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#1F4E3D">CREATION ORDER (ACYCLIC)</text>
+<text x="1296" y="1119" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.8" fill="#1A1917">1. users, priorities</text>
+<text x="1296" y="1136" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.8" fill="#1A1917">2. agents, categories  ->  3. tickets</text>
+<text x="1296" y="1153" font-family="'IBM Plex Mono', 'Liberation Mono', monospace" font-size="9.8" fill="#1A1917">4. ticket_details, resolutions</text>
+</svg>

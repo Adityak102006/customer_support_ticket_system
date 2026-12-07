@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Ticket queue{% endblock %}
+
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">{{ 'Admin queue access' if current_user.role == 'admin' else current_user.department }}</p>
+    <h1 class="page-title">Ticket queue</h1>
+  </div>
+  {% if current_user.role == 'agent' and current_user.agent_id %}
+    <div class="page-actions">
+      <form method="post" action="{{ url_for('agent.toggle_availability') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary">
+          <span class="avail-dot {{ 'is-on' if current_user.is_available else 'is-off' }}" aria-hidden="true"></span>
+          <span>{{ 'Available' if current_user.is_available else 'Away' }}</span>
+        </button>
+      </form>
+    </div>
+  {% endif %}
+</header>
+
+<section class="metric-band {{ '' if current_user.agent_id else 'metric-band-3' }}" aria-label="Queue counters">
+  <div class="metric-cell">
+    <span class="metric-label">Active queue</span>
+    <span class="metric-value">{{ summary.active_total }}</span>
+  </div>
+  <div class="metric-cell">
+    <span class="metric-label">Unassigned</span>
+    <span class="metric-value {{ 'value-alert' if summary.unassigned_count > 0 }}">{{ summary.unassigned_count }}</span>
+  </div>
+  {% if current_user.agent_id %}
+    <div class="metric-cell">
+      <span class="metric-label">Assigned to me</span>
+      <span class="metric-value">{{ summary.mine_count }} <span class="metric-denom">/ {{ current_user.max_active_tickets }}</span></span>
+    </div>
+  {% endif %}
+  <div class="metric-cell">
+    <span class="metric-label">Resolved</span>
+    <span class="metric-value">{{ summary.resolved_count }}</span>
+  </div>
+</section>
+
+<div class="toolbar-stack">
+  <nav class="tab-bar" aria-label="Queue scope">
+    <a class="tab-item {{ 'is-active' if filters.scope == 'all' }}"
+       href="{{ url_for('agent.queue', scope='all', status=filters.status) }}">All tickets</a>
+    {% if current_user.agent_id %}
+      <a class="tab-item {{ 'is-active' if filters.scope == 'mine' }}"
+         href="{{ url_for('agent.queue', scope='mine', status=filters.status) }}">Assigned to me</a>
+    {% endif %}
+    <a class="tab-item {{ 'is-active' if filters.scope == 'unassigned' }}"
+       href="{{ url_for('agent.queue', scope='unassigned', status=filters.status) }}">Unassigned</a>
+  </nav>
+
+  <form method="get" action="{{ url_for('agent.queue') }}" class="filter-bar" aria-label="Filter queue">
+    <input type="hidden" name="scope" value="{{ filters.scope }}">
+
+    <div class="search-field">
+      {{ icon('search', 14) }}
+      <input type="search" name="q" value="{{ filters.q }}" placeholder="Search subject or customer" aria-label="Search subject or customer">
+    </div>
+
+    <select name="status" aria-label="Status">
+      <option value="active" {{ 'selected' if filters.status == 'active' }}>Active (Open &amp; In progress)</option>
+      <option value="all" {{ 'selected' if filters.status == 'all' }}>All statuses</option>
+      <option value="open" {{ 'selected' if filters.status == 'open' }}>Open</option>
+      <option value="in_progress" {{ 'selected' if filters.status == 'in_progress' }}>In progress</option>
+      <option value="resolved" {{ 'selected' if filters.status == 'resolved' }}>Resolved</option>
+      <option value="closed" {{ 'selected' if filters.status == 'closed' }}>Closed</option>
+    </select>
+
+    <select name="priority_id" aria-label="Priority">
+      <option value="">All priorities</option>
+      {% for p in priorities %}
+        <option value="{{ p.priority_id }}" {{ 'selected' if filters.priority_id == p.priority_id }}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="category_id" aria-label="Category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c.category_id }}" {{ 'selected' if filters.category_id == c.category_id }}>
+          {{ c.name }}{% if not c.is_active %} (retired){% endif %}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-secondary">Apply</button>
+    {% if filters.q or filters.priority_id or filters.category_id or filters.status != 'active' %}
+      <a class="btn-link" href="{{ url_for('agent.queue', scope=filters.scope) }}">Reset</a>
+    {% endif %}
+  </form>
+</div>
+
+{% if tickets %}
+  <div class="table-wrap sheet">
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th scope="col" class="col-id">ID</th>
+          <th scope="col">Subject &amp; customer</th>
+          <th scope="col">Category</th>
+          <th scope="col">Priority</th>
+          <th scope="col">Status</th>
+          <th scope="col">Assignee</th>
+          <th scope="col">SLA</th>
+          <th scope="col" class="col-right">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+          <tr class="row-priority-{{ t.severity_rank }}">
+            <td class="col-id">
+              <a class="id-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">
+                #{{ '%03d'|format(t.ticket_id) }}
+              </a>
+            </td>
+            <td>
+              <a class="subject-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">
+                {{ t.subject }}
+              </a>
+              <div class="cell-sub">{{ t.customer_name }} · <span class="mono-inline">{{ t.sla.age }}</span></div>
+            </td>
+            <td class="cell-sub">{{ t.category_name }}</td>
+            <td><span class="pri-pill pri-{{ t.severity_rank }}">{{ t.priority_name }}</span></td>
+            <td><span class="status-pill status-{{ t.status }}">{{ t.status.replace('_', ' ') }}</span></td>
+            <td>
+              {% if t.agent_name %}
+                <span class="cell-primary">{{ t.agent_name }}</span>
+              {% else %}
+                <span class="cell-muted">Unassigned</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="sla-tag sla-{{ t.sla.code }}">{{ t.sla.label }}</span>
+              <div class="cell-mono">{{ t.sla.detail }}</div>
+            </td>
+            <td class="col-right">
+              {% if t.agent_id is none and current_user.agent_id and t.status in ['open', 'in_progress'] %}
+                <form method="post" action="{{ url_for('tickets.assign', ticket_id=t.ticket_id) }}" class="inline-form">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="agent_id" value="{{ current_user.agent_id }}">
+                  <input type="hidden" name="return_to" value="queue">
+                  <button type="submit" class="btn-link">Claim</button>
+                </form>
+              {% else %}
+                <a class="btn-link" href="{{ url_for('tickets.detail', ticket_id=t.ticket_id) }}">Open</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-sheet">
+    <h2 class="section-title">No tickets match these filters</h2>
+    <p class="muted-copy">Try widening the status filter or clearing the search term.</p>
+    <div class="action-row">
+      <a class="btn btn-secondary" href="{{ url_for('agent.queue') }}">Reset queue view</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Submit ticket{% endblock %}
+
+{% block content %}
+<div class="back-row">
+  <a class="back-link" href="{{ url_for('customer.my_tickets') }}">
+    {{ icon('arrow_left', 14) }}
+    <span>Back to my tickets</span>
+  </a>
+</div>
+
+<header class="page-head">
+  <div>
+    <p class="eyebrow">New request</p>
+    <h1 class="page-title">Submit a support ticket</h1>
+    <p class="page-lead">Selecting a category suggests its default SLA priority. You may override the priority if your issue is urgent.</p>
+  </div>
+</header>
+
+<div class="split-layout">
+  <section class="sheet form-sheet">
+    <form method="post" action="{{ url_for('customer.new_ticket') }}" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" required minlength="4" maxlength="150"
+               value="{{ form_data.subject }}"
+               placeholder="Brief, specific summary of the issue">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="category_id">Category</label>
+          <select id="category_id" name="category_id" required>
+            <option value="">Choose a category</option>
+            {% for cat in categories %}
+              <option value="{{ cat.category_id }}"
+                      data-default-priority="{{ cat.default_priority_id }}"
+                      data-default-priority-name="{{ cat.default_priority_name }}"
+                      data-description="{{ cat.description }}"
+                      {{ 'selected' if form_data.category_id == (cat.category_id|string) }}>
+                {{ cat.name }}
+              </option>
+            {% endfor %}
+          </select>
+          <p class="field-hint" id="category-hint">Only active categories are shown.</p>
+        </div>
+
+        <div class="field">
+          <label for="priority_id">Priority</label>
+          <select id="priority_id" name="priority_id" required>
+            <option value="">Choose a priority</option>
+            {% for pri in priorities %}
+              <option value="{{ pri.priority_id }}"
+                      {{ 'selected' if form_data.priority_id == (pri.priority_id|string) }}>
+                {{ pri.name }} ({{ pri.sla_response_hours }}h resp · {{ pri.sla_resolve_hours }}h resolve)
+              </option>
+            {% endfor %}
+          </select>
+          <p class="field-hint" id="priority-hint">Sets the ticket's SLA clock.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="7" required minlength="12"
+                  placeholder="Include reproduction steps, invoice numbers, error codes, or timestamps so the assigned agent can act immediately.">{{ form_data.description }}</textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn btn-primary">Submit ticket</button>
+        <a class="btn btn-secondary" href="{{ url_for('customer.my_tickets') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="meta-column" aria-label="SLA targets by priority">
+    <div class="sheet side-sheet">
+      <p class="eyebrow">SLA reference</p>
+      <h2 class="section-title">Response &amp; resolution targets</h2>
+      <p class="muted-copy">Targets are read directly from the <span class="mono-inline">priorities</span> table.</p>
+
+      <table class="ledger-table compact-table">
+        <thead>
+          <tr>
+            <th scope="col">Tier</th>
+            <th scope="col" class="col-right">Response</th>
+            <th scope="col" class="col-right">Resolve</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pri in priorities|reverse %}
+            <tr>
+              <td><span class="pri-pill pri-{{ pri.severity_rank }}">{{ pri.name }}</span></td>
+              <td class="col-right cell-mono">{{ pri.sla_response_hours }}h</td>
+              <td class="col-right cell-mono">{{ pri.sla_resolve_hours }}h</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </aside>
+</div>
+{% endblock %}

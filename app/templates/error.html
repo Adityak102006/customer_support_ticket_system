@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ code }} {{ title }}{% endblock %}
+
+{% block content %}
+<section class="error-sheet">
+  <p class="error-code">{{ code }}</p>
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="page-lead">{{ message }}</p>
+  <div class="action-row">
+    <a class="btn btn-primary" href="{{ url_for('auth.index') }}">
+      {{ icon('arrow_left', 15) }}
+      <span>Return to workspace</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
